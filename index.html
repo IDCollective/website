@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intentional Data Collective</title>
+<meta name="description" content="Intentional Data Collective is an Austin nonprofit bringing everyday community into the decisions shaping AI.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gochi-hand@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito-sans@5/700.css">
+<style>
+:root{--paper:#FAF9F7;--kraft:#E9E4DA;--ink:#1D2A1F;--forest:#2D6A2F;--deep:#1E4A20;--lime:#8CC63E;--orange:#E87722;--orange-text:#A34A0C;--sage:#CFE3D8;--yellow:#FFF7D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Nunito Sans",Arial,sans-serif;font-size:1.2rem;line-height:1.6;overflow-x:hidden}
+.ground{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 1.5rem}
+a{color:var(--deep)}
+.marker{font-family:Caveat,cursive;font-weight:700;line-height:1.05;color:var(--deep)}
+.note-font{font-family:"Gochi Hand",Caveat,cursive}
+header{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.6rem 0}
+.brand{font-size:2.3rem;text-decoration:none}
+.mainnav{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 2.4rem;margin:0 0 4rem}
+nav a{font-family:"Gochi Hand",Caveat,cursive;font-size:1.35rem;text-decoration:none;font-size:1.6rem;color:var(--ink)}
+nav a:hover{color:var(--forest);text-decoration:underline;text-decoration-color:var(--orange)}
+.torn{position:relative;margin-top:2.5rem!important;background:var(--deep);color:var(--paper);padding:3.5rem 3rem 3.8rem;margin:1.5rem 0 1.8rem;transform:rotate(-1deg);clip-path:polygon(0 3%,4% 0,11% 2%,19% 0,27% 3%,36% 1%,44% 3%,53% 0,61% 2%,70% 0,79% 3%,88% 1%,96% 3%,100% 1%,99% 22%,100% 47%,98% 73%,100% 97%,93% 100%,84% 97%,75% 100%,66% 98%,57% 100%,48% 97%,39% 100%,30% 98%,21% 100%,12% 97%,4% 100%,0 98%,1% 74%,0 49%,2% 24%)}
+.torn h1{font-family:Caveat,cursive;font-weight:700;font-size:clamp(2.8rem,7vw,5rem);line-height:1;color:var(--paper);max-width:16ch}
+.torn p{font-size:1.3rem;max-width:44rem;margin-top:1.4rem;color:var(--paper)}
+.underline{display:block;width:min(420px,70%);height:24px;margin-top:.4rem}
+.tape{position:absolute;width:150px;height:38px}
+.why{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;margin-bottom:5rem}
+.why h2{font-size:clamp(2.2rem,4.5vw,3rem)}
+.why p{margin-top:1rem}
+.quote{position:relative;background:var(--yellow);padding:2.4rem 2rem 2rem;transform:rotate(2deg);box-shadow:3px 7px 0 rgba(0,0,0,.08);font-family:"Gochi Hand",Caveat,cursive;font-size:1.55rem;line-height:1.4}
+.quote .tape{top:-18px;left:50%;margin-left:-75px}
+section{margin-bottom:5rem}
+section>h2{font-size:clamp(2.6rem,5vw,3.6rem);margin-bottom:.4rem}
+.lead{font-family:"Gochi Hand",Caveat,cursive;font-size:1.5rem;margin-bottom:2.4rem}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.6rem 2rem}
+.sticky{position:relative;padding:2.4rem 1.6rem 1.8rem;box-shadow:3px 7px 0 rgba(0,0,0,.08)}
+.sticky .tape{top:-16px;left:50%;margin-left:-60px;width:120px;height:32px}
+.sticky h3{font-family:Caveat,cursive;font-weight:700;font-size:2.4rem;line-height:1;color:var(--deep);margin-bottom:.3rem}
+.sticky .when{font-family:"Gochi Hand",Caveat,cursive;font-size:1.25rem;color:var(--orange-text);margin-bottom:.7rem}
+.sticky p{font-size:1.08rem}
+.y{background:var(--yellow)}.s{background:var(--sage)}.l{background:var(--lime)}
+.t1{transform:rotate(-2deg)}.t2{transform:rotate(1.5deg)}.t3{transform:rotate(-1deg)}.t4{transform:rotate(2.5deg)}
+.join{position:relative;background:var(--sage);padding:3rem;transform:rotate(-.6deg);box-shadow:3px 7px 0 rgba(0,0,0,.08)}
+.join h2{font-size:clamp(2.6rem,5vw,3.6rem)}
+.join p{max-width:40rem;margin-top:.8rem}
+.btn{display:inline-block;margin-top:1.6rem;background:var(--forest);color:var(--paper);text-decoration:none;font-family:"Gochi Hand",Caveat,cursive;font-size:1.6rem;padding:.7rem 1.8rem;transform:rotate(-1.5deg);box-shadow:3px 5px 0 rgba(0,0,0,.12)}
+.btn:hover{background:var(--deep)}
+.small{font-size:.98rem;margin-top:1.2rem;max-width:40rem}
+.arrow{position:absolute;right:2.5rem;top:2rem;width:150px;height:110px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.tool{padding:1.2rem 0 1.2rem 1.4rem;position:relative}
+.tool:before{content:"";position:absolute;left:0;top:1.5rem;width:10px;height:10px;background:var(--orange);transform:rotate(12deg)}
+.tool h3{font-family:Caveat,cursive;font-weight:700;font-size:2.1rem;line-height:1}
+.tool h3 a{text-decoration:none;color:var(--deep)}
+.tool h3 a:hover{text-decoration:underline;text-decoration-color:var(--orange)}
+.tool p{margin-top:.4rem;font-size:1.08rem}
+footer{position:relative;background:var(--deep);color:var(--paper);margin-top:2rem;padding:3rem 0 2.5rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+footer .marker{color:var(--paper);font-size:2.2rem}
+footer a{color:var(--paper)}
+footer p{font-size:1.05rem}
+footer .links a{display:block;font-family:"Gochi Hand",Caveat,cursive;font-size:1.3rem}
+@media (max-width:760px){.why{grid-template-columns:1fr}.torn{padding:2.6rem 1.6rem 3rem}.join{padding:2.2rem 1.6rem}.arrow{display:none}}
+</style>
+</head>
+<body>
+<svg class="ground" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<filter id="w-site" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="110" result="d"/><feGaussianBlur in="d" stdDeviation="4" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 1.15" result="gm"/><feComposite in="b" in2="gm" operator="in"/></filter>
+<g filter="url(#w-site)"><ellipse cx="1260" cy="120" rx="300" ry="200" fill="#CFE3D8" opacity=".9"/><ellipse cx="160" cy="820" rx="380" ry="150" fill="#8CC63E" opacity=".3"/><ellipse cx="1380" cy="820" rx="180" ry="120" fill="#E87722" opacity=".25"/></g>
+<filter id="gr-site"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0"/></filter><rect width="1440" height="900" filter="url(#gr-site)"/>
+</svg>
+
+<div class="wrap">
+<span id="top"></span>
+
+
+<div class="torn">
+  <h1>Intentional Data Collective</h1>
+  <svg class="underline" viewBox="0 0 420 24" aria-hidden="true"><path d="M4 16 C 90 6, 200 22, 300 10 S 400 14, 416 8" fill="none" stroke="#E87722" stroke-width="5" stroke-linecap="round"/></svg>
+  <p>A nonprofit in Austin making space for Austin residents to actively participate in AI policy, shaping how they define AI safety.</p>
+</div>
+<nav class="mainnav"><a href="#programs">Programs</a><a href="#join">Sign up</a><a href="#tools">Free tools</a><a href="#contact">Contact</a></nav>
+
+
+<div class="why">
+  <div>
+    <h2 class="marker">AI safety is being defined right now, and most people are left out of it</h2>
+    <p><strong>Being defined now.</strong> What counts as safe AI, and how it gets tested, is being settled right now in labs, standards bodies and statehouses.</p>
+    <p><strong>Hard to break into.</strong> AI policy is so new that there are few ways in and few groups organizing people around it.</p>
+    <p><strong>Gated by expertise.</strong> &ldquo;How do you govern something you don&rsquo;t understand?&rdquo; is used to push people without tech backgrounds out of the questions.</p>
+    <p>We think everyday community members can learn to question these systems, help set the criteria, and co-produce the technology that affects them.</p>
+  </div>
+  <div class="quote">
+    <svg class="tape" viewBox="0 0 160 40" aria-hidden="true"><polygon points="3,0 157,3 160,20 156,40 4,37 0,20" fill="#8CC63E" opacity=".82"/></svg>
+    Not keeping auditing in gatekept academia, and giving everyday community a chance to co-produce the technology that is affecting them.
+  </div>
+</div>
+
+<section id="programs">
+  <h2 class="marker">Our programs</h2>
+  <p class="lead">Four ways in, all year long</p>
+  <div class="notes">
+    <div class="sticky y t1">
+      <svg class="tape" viewBox="0 0 160 40" aria-hidden="true"><polygon points="3,0 157,3 160,20 156,40 4,37 0,20" fill="#E87722" opacity=".82"/></svg>
+      <h3>AI Homeroom</h3>
+      <div class="when">Daily lessons by text</div>
+      <p>In our AI Policy app, you pick the AI policy topics that matter to you. Then every day, you get a short lesson by text on the policies moving in those topics: what each one does, when its hearing is, and how you can speak up.</p>
+    </div>
+    <div class="sticky s t2">
+      <svg class="tape" viewBox="0 0 160 40" aria-hidden="true"><polygon points="3,0 157,3 160,20 156,40 4,37 0,20" fill="#8CC63E" opacity=".82"/></svg>
+      <h3>It's Leg Session!</h3>
+      <div class="when">Capitol visits open March 2027</div>
+      <p>Join us at the Texas Capitol during the legislative session. Pick the bills you care about, and we meet with legislators together and follow up after.</p>
+    </div>
+    <div class="sticky l t3">
+      <svg class="tape" viewBox="0 0 160 40" aria-hidden="true"><polygon points="3,0 157,3 160,20 156,40 4,37 0,20" fill="#E87722" opacity=".82"/></svg>
+      <h3>It's the Finals!</h3>
+      <div class="when">Scholarships and mentorship</div>
+      <p>Support for community members training into careers in AI safety and AI auditing.</p>
+    </div>
+    <div class="sticky y t4">
+      <svg class="tape" viewBox="0 0 160 40" aria-hidden="true"><polygon points="3,0 157,3 160,20 156,40 4,37 0,20" fill="#8CC63E" opacity=".82"/></svg>
+      <h3>It's the Off Season!</h3>
+      <div class="when">Between legislative sessions, in small groups</div>
+      <p>Between legislative sessions, we work with a small community group to set up its own community board. Members live, work or have a stake in the community. The board meets in the open, takes stock each year of the technology shaping members' lives, and brings formal recommendations to the agencies and companies whose tools affect them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="join">
+    <svg class="arrow" viewBox="0 0 150 110" aria-hidden="true"><path d="M10 20 C 60 0, 120 30, 112 86" fill="none" stroke="#E87722" stroke-width="5" stroke-linecap="round"/><path d="M96 74 L112 90 L126 70" fill="none" stroke="#E87722" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 class="marker">Stay informed on local AI policy</h2>
+    <p>Sign up in the AI Policy app, pick the topics that matter to you, and get a short AI Homeroom lesson by text each day. You can also sign up for community conversations and Capitol visits there as they open.</p>
+    <a class="btn" href="#join" data-placeholder="AI Policy app sign-up link goes here">Sign up in the AI Policy app</a>
+    <p class="small">Text messages come from Intentional Data Collective. Message frequency varies. Message and data rates may apply. Reply <strong>HELP</strong> for help or <strong>STOP</strong> to opt out. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+  </div>
+</section>
+
+<section id="tools">
+  <h2 class="marker">Free tools</h2>
+  <p class="lead">Practicing co-production of technology</p>
+  <p style="max-width:44rem;margin:-1.4rem 0 2.2rem">All tools below are built with community members who use them.</p>
+  <div class="tools">
+    <div class="tool">
+      <h3><a href="https://tools.intentionaldata.org">Ethical AI Tools</a></h3>
+      <p>Tools that teach your AI software your values and your voice, give every chat a shared folder of who you are, and help you audit AI tools against your needs before you choose one.</p>
+    </div>
+    <div class="tool">
+      <h3><a href="https://github.com/IDCollective/pe-structural-inventory">Participatory grantmaking inventory</a></h3>
+      <p>A tool for funders to look at how their decisions get made and who has a say in them.</p>
+    </div>
+    <div class="tool">
+      <h3><a href="https://github.com/IDCollective/vibe-to-fde">vibe-to-fde</a></h3>
+      <p>A free plugin for Claude Code that coaches data scientists who build with AI toward forward deployed engineering work.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <div class="marker">Intentional Data Collective</div>
+      <p>A nonprofit in Austin, Texas</p>
+      <p><a href="mailto:dominique.charlie@intentionaldatacollective.org">dominique.charlie@intentionaldatacollective.org</a></p>
+    </div>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/IDCollective">Our work on GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
